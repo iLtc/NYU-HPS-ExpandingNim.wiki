@@ -126,3 +126,34 @@ If it is your turn:
 - Please do not request this endpoint too frequently, as the backend server may think you are making a DDOS attack.
 - The clock will not start until you made a request to `/sessions/[session-id]/status.json?token=[token]` and receive `your_turn = true`.
 - For now, nothing will happen when `time_left` is 0 or negative. During the class, the game will end and the other player will win if you `time_left` reaches 0 first.
+
+# Make Move
+
+## HTTP Request
+
+`POST /sessions/[session-id]/move.json?token=[token]`
+
+## Parameters
+
+| Name       | Type    | Required | Location | Description                                                                         |
+|------------|---------|----------|----------|-------------------------------------------------------------------------------------|
+| session-id | Integer | Yes      | URL      | The id of the session that you want to check status.                                |
+| token      | String  | Yes      | URL      | The token you received when creating or joining a session.                          |
+| stones     | Integer | Yes      | Body     | The number of stones you want to remove.                                            |
+| reset      | String  | No       | Body     | Whether or not you want to impose reset. Accept values are `yes` or `no` (default). |
+
+## Example Request
+
+```bash
+curl -H "Content-Type: application/json" \
+     -d '{"stones": 3, "reset": "no"}' \
+     -X POST https://expanding-nim.herokuapp.com/sessions/10/move.json?token=519c718c979c7b2fd2dbca26e2496735
+```
+
+## Successful Response
+
+```json
+{
+    "status": "success"
+}
+```
