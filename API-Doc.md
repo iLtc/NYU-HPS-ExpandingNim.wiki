@@ -51,7 +51,7 @@ curl -H "Content-Type: application/json" \
 
 ## HTTP Request
 
-`POST /sessions/[session-id]/join.json`
+`POST /sessions/join.json`
 
 ## Parameters
 
