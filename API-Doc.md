@@ -124,7 +124,7 @@ If it is your turn:
     "reset": false,
     "current_max": 0,
     "accept_max_value": 3,
-    "reset_left", 4,
+    "reset_left": 4,
     "start_time": "2020-09-12T14:36:22.618Z",
     "time_left": 120
 }
