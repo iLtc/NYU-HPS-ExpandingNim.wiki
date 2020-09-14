@@ -2,7 +2,7 @@
 
 `https://expanding-nim.herokuapp.com`
 
-# Create New Session
+# Create Session
 
 ## HTTP Request
 
@@ -39,7 +39,7 @@ curl -H "Content-Type: application/json" \
 - The player who creates a new session will always be the first player (`Player A`) in the game.
 - The `token` will only be shown once. If you lost it, you need to start a new session.
 
-# Join A Session
+# Join Session
 
 ## HTTP Request
 
@@ -70,3 +70,59 @@ curl -H "Content-Type: application/json" \
     "token": "519c718c979c7b2fd2dbca26e2496735"
 }
 ```
+
+# Session Status
+
+## HTTP Request
+
+`GET /sessions/[session-id]/status.json?token=[token]`
+
+## Parameters
+
+| Name       | Type    | Required | Description                                                |
+|------------|---------|----------|------------------------------------------------------------|
+| session-id | Integer | Yes      | The id of the session that you want to check status.       |
+| token      | String  | Yes      | The token you received when creating or joining a session. |
+
+## Example Request
+
+```bash
+curl -H "Content-Type: application/json" \
+     -X GET https://expanding-nim.herokuapp.com/sessions/10/status.json?token=519c718c979c7b2fd2dbca26e2496735
+```
+
+## Successful Response
+
+If it is not your turn:
+
+```json
+{
+    "status": "success",
+    "game_status": "wait_for_a_move",
+    "your_turn": false,
+    "message": "It's not your turn yet. Please wait for other player. Please don't refresh too frequently. Status: Wait for Player A's Move"
+}
+```
+
+If it is your turn:
+
+```json
+{
+    "status": "success",
+    "game_status": "wait_for_a_move",
+    "your_turn": true,
+    "message": "It's your turn now. Please make a move.",
+    "stones_left": 100,
+    "reset": false,
+    "current_max": 0,
+    "accept_max_value": 3,
+    "start_time": "2020-09-12T14:36:22.618Z",
+    "time_left": 120
+}
+```
+
+## Notes
+
+- Please do not request this endpoint too frequently, as the backend server may think you are making a DDOS attack.
+- The clock will not start until you made a request to `/sessions/[session-id]/status.json?token=[token]` and receive `your_turn = true`.
+- For now, nothing will happen when `time_left` is 0 or negative. During the class, the game will end and the other player will win if you `time_left` reaches 0 first.
