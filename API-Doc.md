@@ -8,7 +8,7 @@
 
 # Base URL
 
-`https://expanding-nim.herokuapp.com`
+`https://expanding-nim.iltc.app`
 
 # Create Session
 
