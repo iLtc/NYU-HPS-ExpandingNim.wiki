@@ -6,3 +6,8 @@
 - [Python Client](https://github.com/iLtc/NYU-HPS-ExpandingNim/wiki/Python-Client)
 - [Deploy to Heroku](https://github.com/iLtc/NYU-HPS-ExpandingNim/wiki/Deploy-to-Heroku)
 
+# Changelog
+
+# Questions, Issues, and Feedback
+
+Please email me: `tiancheng.luo AT nyu.edu`
