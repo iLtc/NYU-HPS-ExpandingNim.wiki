@@ -1,19 +1,19 @@
 Base URL:  `https://expanding-nim.herokuapp.com`
 
-## Create New Session
+# Create New Session
 
-### HTTP Request
+## HTTP Request
 
 `POST /sessions.json`
 
-### Parameters
+## Parameters
 
 | Name   | Type    | Required | Description               |
 |--------|---------|----------|---------------------------|
 | name   | String  | Yes      | Player A's name           |
 | stones | Integer | Yes      | Number of stones to start |
 
-### Example Request
+## Example Request
 
 ```bash
 curl -H "Content-Type: application/json" \
@@ -21,7 +21,7 @@ curl -H "Content-Type: application/json" \
      -X POST https://expanding-nim.herokuapp.com/sessions.json
 ```
 
-### Successful Response
+## Successful Response
 
 ```json
 {
