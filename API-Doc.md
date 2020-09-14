@@ -165,3 +165,8 @@ curl -H "Content-Type: application/json" \
     "status": "success"
 }
 ```
+
+## Notes
+
+- Please make sure you requested `/sessions/[session-id]/status.json?token=[token]` and received `your_turn = true` before requesting this endpoint. Otherwise, the clock will not function correctly.
+- For now, you can request this endpoint from anywhere (your laptop, `linserv1`, etc.). During the class, requests to this endpoint must come from `linserv1`, and other IPs will be blocked.
