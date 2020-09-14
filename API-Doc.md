@@ -1,3 +1,11 @@
+# Table of Contents
+
+- [Base URL](#base-url)
+- [Create Session](#create-session)
+- [Join Session](#join-session)
+- [Session Status](#session-status)
+- [Make Move](#make-move)
+
 # Base URL
 
 `https://expanding-nim.herokuapp.com`
