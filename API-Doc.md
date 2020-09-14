@@ -20,7 +20,7 @@
 ```bash
 curl -H "Content-Type: application/json" \
      -d '{"name": "Alan", "stones": 100}' \
-     -X POST https://expanding-nim.herokuapp.com/sessions.json
+     -X POST "https://expanding-nim.herokuapp.com/sessions.json"
 ```
 
 ## Successful Response
@@ -57,7 +57,7 @@ curl -H "Content-Type: application/json" \
 ```bash
 curl -H "Content-Type: application/json" \
      -d '{"id": 10, "name": "Bob"}' \
-     -X POST https://expanding-nim.herokuapp.com/sessions/join.json
+     -X POST "https://expanding-nim.herokuapp.com/sessions/join.json"
 ```
 
 ## Successful Response
@@ -88,7 +88,7 @@ curl -H "Content-Type: application/json" \
 
 ```bash
 curl -H "Content-Type: application/json" \
-     -X GET https://expanding-nim.herokuapp.com/sessions/10/status.json?token=519c718c979c7b2fd2dbca26e2496735
+     -X GET "https://expanding-nim.herokuapp.com/sessions/10/status.json?token=519c718c979c7b2fd2dbca26e2496735"
 ```
 
 ## Successful Response
@@ -147,7 +147,7 @@ If it is your turn:
 ```bash
 curl -H "Content-Type: application/json" \
      -d '{"stones": 3, "reset": "no"}' \
-     -X POST https://expanding-nim.herokuapp.com/sessions/10/move.json?token=519c718c979c7b2fd2dbca26e2496735
+     -X POST "https://expanding-nim.herokuapp.com/sessions/10/move.json?token=519c718c979c7b2fd2dbca26e2496735"
 ```
 
 ## Successful Response
