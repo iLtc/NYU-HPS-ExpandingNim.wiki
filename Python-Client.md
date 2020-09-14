@@ -24,14 +24,16 @@ python client.py --name NAME [--stones INIT_STONES] [--id SESSION_ID] [--url BAS
 | BASE_URL    | String  | No       | If you run the server on your local machine, please change the base url here |
 | auto        |         | No       | Play the game automatically                                                  |
 
+### Example 
+
 To start a new session:
 
 ```bash
-python client.py --name NAME --stones INIT_STONES [--url BASE_URL] [--auto]
+python client.py --name Alan --stones 100
 ```
 
 To join a session:
 
 ```bash
-python client.py --name NAME [--id SESSION_ID] [--url BASE_URL] [--auto]
+python client.py --name Bob --id 21
 ```
